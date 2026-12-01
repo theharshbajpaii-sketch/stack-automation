@@ -137,6 +137,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   align-items: center;
   justify-content: space-between;
   height: 100%;
+  min-width: 0;
 }
 
 /* Brand lockup */
@@ -145,6 +146,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   align-items: center;
   gap: var(--space-sm);
   text-decoration: none;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .brand-symbol-wrap {
@@ -167,6 +170,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .brand-text-wrap {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brand-title {
@@ -176,6 +180,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--color-text-on-paper);
   text-decoration: none;
   letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 
 .brand-tagline,
@@ -230,6 +235,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+  flex: 0 0 auto;
 }
 
 /* Mobile hamburger */
@@ -297,6 +303,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .container { padding-inline: var(--space-sm); }
   .brand-title { font-size: var(--text-lg); }
   .brand-tagline-micro { font-size: 0.65rem; }
+}
+
+@media (max-width: 720px) {
+  .brand-title { font-size: clamp(1.05rem, 4.6vw, 1.35rem); }
+  .brand-tagline-micro { font-size: 0.62rem; letter-spacing: 0.08em; }
+  .brand-symbol-wrap { flex: 0 0 36px; }
+  .nav-toggle-btn { flex: 0 0 44px; }
 }
 
 @media (max-width: 720px) {
