@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.classList.add('motion-ready');
   // Initialize navigation & mobile menu
   initNavigation();
+  initThemeToggle();
 
   // Initialize interactive project enquiry brief form
   initFormHandler();
@@ -50,6 +51,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+function initThemeToggle() {
+  const toggle = document.getElementById('theme-toggle');
+  if (!toggle) return;
+
+  const savedTheme = localStorage.getItem('stack-theme');
+  const applyTheme = (isLight) => {
+    document.body.classList.toggle('theme-light', isLight);
+    toggle.setAttribute('aria-pressed', String(isLight));
+    toggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+    const icon = toggle.querySelector('span');
+    if (icon) icon.textContent = isLight ? '☾' : '☼';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#faf9f7' : '#0a0a0c');
+  };
+
+  applyTheme(savedTheme === 'light');
+  toggle.addEventListener('click', () => {
+    const isLight = !document.body.classList.contains('theme-light');
+    applyTheme(isLight);
+    localStorage.setItem('stack-theme', isLight ? 'light' : 'dark');
+  });
+}
 
 function initMotionSystem() {
   const revealTargets = document.querySelectorAll(

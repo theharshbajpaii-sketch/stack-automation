@@ -14,3 +14,9 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+body.theme-light .text-gradient-subtle {
+  background: linear-gradient(180deg, var(--obsidian-900) 30%, var(--obsidian-500) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

@@ -16,6 +16,7 @@ html {
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -23,6 +24,7 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: clip;
+  scrollbar-gutter: stable;
   position: relative;
   background-color: var(--color-bg);
 }
@@ -236,6 +238,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   align-items: center;
   gap: var(--space-sm);
   flex: 0 0 auto;
+}
+
+.theme-toggle-btn {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--color-text-primary);
+  background: var(--color-bg-card);
+  font-size: 1.2rem;
+  line-height: 1;
+  transition: color var(--ease-out) var(--dur-fast), background-color var(--ease-out) var(--dur-fast), border-color var(--ease-out) var(--dur-fast), transform var(--ease-out) var(--dur-fast);
+}
+
+.theme-toggle-btn:hover {
+  color: var(--color-accent);
+  border-color: var(--color-border-focus);
+  transform: rotate(12deg);
 }
 
 /* Mobile hamburger */
