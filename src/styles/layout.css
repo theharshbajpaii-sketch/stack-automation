@@ -377,6 +377,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   letter-spacing: -0.02em;
   color: var(--color-text-on-paper);
   margin-bottom: var(--space-sm);
+  overflow-wrap: break-word;
 }
 
 @media (min-width: 880px) {

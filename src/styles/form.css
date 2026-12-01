@@ -32,6 +32,16 @@
   }
 }
 
+@media (max-width: 679px) {
+  .optional-badge { margin-left: 0; }
+  .form-label { align-items: flex-start; }
+  .form-guarantee-note { align-items: flex-start; }
+  .form-guarantee-note span { min-width: 0; overflow-wrap: break-word; }
+  .modal-header,
+  .modal-footer-actions { align-items: flex-start; }
+  .modal-footer-actions .btn { width: 100%; }
+}
+
 .form-grid-3col {
   display: grid;
   grid-template-columns: 1fr;
@@ -59,7 +69,10 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
+.form-label > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 
 .required-star {
   color: #f87171;
@@ -211,6 +224,8 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-primary);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .modal-close-btn {

@@ -451,6 +451,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .service-card-desc {
@@ -458,6 +459,7 @@
   color: var(--text-secondary);
   line-height: 1.55;
   margin-top: var(--space-2xs);
+  overflow-wrap: break-word;
 }
 
 .service-deliverables {
@@ -513,6 +515,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+  flex-wrap: wrap;
 }
 
 .work-status-indicator {
@@ -560,6 +563,7 @@
   align-items: center;
   gap: var(--space-xs);
 }
+.work-highlights-list li > span { min-width: 0; overflow-wrap: break-word; }
 
 .work-highlights-list svg {
   color: var(--text-primary);
@@ -738,13 +742,17 @@
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 2px;
+  overflow-wrap: anywhere;
 }
 
 .pillar-content p {
   font-size: 0.88rem;
   color: var(--text-secondary);
   line-height: 1.5;
+  overflow-wrap: break-word;
 }
+
+.pillar-content { min-width: 0; }
 
 .about-logo-card {
   background-color: var(--bg-secondary);
@@ -920,6 +928,18 @@
   .work-feature-card,
   .about-logo-card,
   .form-wrapper-card { min-width: 0; }
+  .btn {
+    white-space: normal;
+    min-width: 0;
+    text-align: center;
+  }
+  .faq-summary { align-items: flex-start; gap: var(--space-sm); }
+  .faq-summary > span:first-child { min-width: 0; overflow-wrap: break-word; }
+  .faq-icon-arrow { flex: 0 0 auto; }
+  .service-card-title,
+  .process-card-title,
+  .work-title,
+  .cta-banner-title { overflow-wrap: break-word; }
 }
 
 @media (max-width: 420px) {
@@ -931,7 +951,7 @@
   .hero-visual-caption { top: 0.25rem; font-size: 0.6rem; }
   .hero-signal { flex-wrap: wrap; }
   .hero-signal em { width: 100%; margin-left: 1.2rem; }
-  .hero-headline { font-size: clamp(2.7rem, 14vw, 3.4rem); letter-spacing: -0.06em; }
+  .hero-headline { font-size: clamp(2.55rem, 13vw, 3.1rem); letter-spacing: -0.06em; }
   .hero-description { font-size: 1rem; }
   .hero-visual-card { transform: none !important; }
   .hero-visual::before { inset: 0; opacity: 0.55; }
@@ -942,6 +962,7 @@
   .flow-node-title { min-width: 0; }
   .flow-node-title span { overflow-wrap: anywhere; }
   .flow-node-status { flex-shrink: 0; font-size: 0.6rem; }
+  .work-badge-row .section-badge { max-width: 100%; white-space: normal; text-align: left; }
   .preview-browser-bar { align-items: flex-start; gap: var(--space-xs); }
   .preview-browser-bar span:last-child { flex-shrink: 0; }
 }
