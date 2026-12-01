@@ -966,6 +966,40 @@
   .about-info *,
   .cta-banner * { min-width: 0; }
   .footer-links-list a { overflow-wrap: anywhere; }
+  .section-title {
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    word-break: break-word;
+  }
+  .hero-headline,
+  .section-title,
+  .service-card-title,
+  .work-title,
+  .process-card-title,
+  .pillar-content h4,
+  .faq-summary,
+  .footer-tagline,
+  .footer-links-list a,
+  .form-label,
+  .form-hint,
+  .form-error-msg {
+    max-width: 100%;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .service-card,
+  .work-feature-card,
+  .process-card,
+  .about-logo-card,
+  .faq-item details,
+  .form-wrapper-card {
+    overflow: visible;
+  }
+  .service-card,
+  .work-feature-card,
+  .process-card,
+  .form-wrapper-card { padding: var(--space-lg); }
 }
 
 @media (max-width: 420px) {
@@ -977,7 +1011,7 @@
   .hero-visual-caption { top: 0.25rem; font-size: 0.6rem; }
   .hero-signal { flex-wrap: wrap; }
   .hero-signal em { width: 100%; margin-left: 1.2rem; }
-  .hero-headline { font-size: clamp(2.55rem, 13vw, 3.1rem); letter-spacing: -0.06em; }
+  .hero-headline { font-size: clamp(2.4rem, 12vw, 3rem); letter-spacing: -0.055em; }
   .hero-description { font-size: 1rem; }
   .hero-visual-card { transform: none !important; }
   .hero-visual::before { inset: 0; opacity: 0.55; }
