@@ -15,15 +15,27 @@ html {
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   background-color: var(--color-bg);
+}
+
+main,
+footer,
+.container,
+.hero-grid,
+.services-grid,
+.work-feature-card,
+.about-grid,
+.footer-grid {
+  min-width: 0;
 }
 
 body.menu-open {

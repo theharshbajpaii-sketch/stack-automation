@@ -75,7 +75,8 @@ function initMotionSystem() {
   });
 
   const heroVisual = document.querySelector('.hero-visual-card');
-  if (heroVisual && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const supportsPointerMotion = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (heroVisual && supportsPointerMotion && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     window.addEventListener('pointermove', (event) => {
       const rect = heroVisual.getBoundingClientRect();
       const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
