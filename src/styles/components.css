@@ -932,6 +932,27 @@
 }
 
 @media (max-width: 720px) {
+  .hero-visual {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  .hero-visual-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    transform: none !important;
+  }
+  .system-flow-diagram,
+  .flow-node,
+  .flow-node-title,
+  .hero-signal { max-width: 100%; }
+  .flow-node { width: 100%; box-sizing: border-box; }
+  .flow-node-title { flex: 1 1 auto; }
+  .flow-node-status { max-width: 38%; overflow-wrap: anywhere; text-align: center; }
+  .hero-visual-caption { position: relative; right: auto; top: auto; margin-bottom: var(--space-sm); text-align: right; }
+
   .audience-strip { align-items: flex-start; flex-direction: column; gap: var(--space-sm); }
   .audience-strip > div { gap: var(--space-sm) var(--space-md); }
   .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
