@@ -40,6 +40,14 @@
   .modal-header,
   .modal-footer-actions { align-items: flex-start; }
   .modal-footer-actions .btn { width: 100%; }
+  .project-form,
+  .project-form * { min-width: 0; }
+  .form-hint,
+  .form-error-msg,
+  .form-status-note { overflow-wrap: anywhere; }
+  .form-input,
+  .form-select,
+  .form-textarea { max-width: 100%; }
 }
 
 .form-grid-3col {

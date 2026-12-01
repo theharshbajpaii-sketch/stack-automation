@@ -954,6 +954,18 @@
   .process-card-title,
   .work-title,
   .cta-banner-title { overflow-wrap: break-word; }
+  .section-subtitle,
+  .hero-description,
+  .work-description,
+  .process-card-desc,
+  .footer-tagline,
+  .faq-answer { max-width: 100%; overflow-wrap: anywhere; }
+  .service-card *,
+  .process-card *,
+  .work-feature-card *,
+  .about-info *,
+  .cta-banner * { min-width: 0; }
+  .footer-links-list a { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 420px) {

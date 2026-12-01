@@ -299,6 +299,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .brand-tagline-micro { font-size: 0.65rem; }
 }
 
+@media (max-width: 720px) {
+  .container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .container > *,
+  .hero-grid > *,
+  .services-grid > *,
+  .work-feature-card > *,
+  .about-grid > *,
+  .footer-grid > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
 .mobile-nav-drawer.is-open {
   transform: translateY(0);
   opacity: 1;
