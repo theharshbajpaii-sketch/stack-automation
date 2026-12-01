@@ -20,6 +20,7 @@ export function initNavigation() {
     const toggleMenu = (open) => {
       const isOpen = open !== undefined ? open : navToggle.getAttribute('aria-expanded') !== 'true';
       navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
       mobileMenu.classList.toggle('is-open', isOpen);
       mobileMenu.setAttribute('aria-hidden', String(!isOpen));
       document.body.classList.toggle('menu-open', isOpen);
