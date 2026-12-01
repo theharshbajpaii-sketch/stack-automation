@@ -51,7 +51,7 @@ export function buildWhatsAppMessage(formData) {
     parts.push('');
   }
 
-  parts.push('— Sent via stackautomation.com inquiry form');
+  parts.push('— Sent via stackandautomate.netlify.app inquiry form');
 
   const rawMessage = parts.join('\n');
   const encodedMessage = encodeURIComponent(rawMessage);

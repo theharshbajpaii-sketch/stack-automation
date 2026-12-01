@@ -119,6 +119,17 @@ export function initFormHandler() {
     }
 
     // Extract form data
+    const budgetSelect = document.getElementById('field-budget');
+    const timelineSelect = document.getElementById('field-timeline');
+
+    const budgetText = (budgetSelect && budgetSelect.value)
+      ? budgetSelect.options[budgetSelect.selectedIndex]?.text || ''
+      : '';
+
+    const timelineText = (timelineSelect && timelineSelect.value)
+      ? timelineSelect.options[timelineSelect.selectedIndex]?.text || ''
+      : '';
+
     const formData = {
       service: serviceSelect.options[serviceSelect.selectedIndex]?.text || serviceSelect.value,
       summary: summaryInput.value.trim(),
@@ -127,8 +138,8 @@ export function initFormHandler() {
       business: document.getElementById('field-business')?.value.trim() || '',
       email: emailInput?.value.trim() || '',
       country: document.getElementById('field-country')?.value.trim() || '',
-      budget: document.getElementById('field-budget')?.options[document.getElementById('field-budget').selectedIndex]?.text || '',
-      timeline: document.getElementById('field-timeline')?.options[document.getElementById('field-timeline').selectedIndex]?.text || '',
+      budget: budgetText,
+      timeline: timelineText,
       referenceUrl: urlInput?.value.trim() || ''
     };
 

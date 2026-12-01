@@ -21,7 +21,12 @@ export function initNavigation() {
       const isOpen = open !== undefined ? open : navToggle.getAttribute('aria-expanded') !== 'true';
       navToggle.setAttribute('aria-expanded', String(isOpen));
       mobileMenu.classList.toggle('is-open', isOpen);
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
       document.body.classList.toggle('menu-open', isOpen);
+      document.body.classList.toggle('nav-is-open', isOpen);
+      if (isOpen) {
+        mobileMenu.querySelector('.mobile-nav-link')?.focus();
+      }
     };
 
     navToggle.addEventListener('click', () => toggleMenu());
