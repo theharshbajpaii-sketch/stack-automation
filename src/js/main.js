@@ -74,17 +74,4 @@ function initMotionSystem() {
     revealObserver.observe(element);
   });
 
-  const heroVisual = document.querySelector('.hero-visual-card');
-  const supportsPointerMotion = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (heroVisual && supportsPointerMotion && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.addEventListener('pointermove', (event) => {
-      const rect = heroVisual.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-      const isNear = event.clientX >= rect.left - 160 && event.clientX <= rect.right + 160 && event.clientY >= rect.top - 160 && event.clientY <= rect.bottom + 160;
-      heroVisual.style.setProperty('--pointer-x', `${(x * 3).toFixed(2)}deg`);
-      heroVisual.style.setProperty('--pointer-y', `${(y * -3).toFixed(2)}deg`);
-      heroVisual.classList.toggle('is-pointer-near', isNear);
-    }, { passive: true });
-  }
 }
