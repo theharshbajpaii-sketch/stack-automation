@@ -165,8 +165,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .brand-symbol-wrap {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-full);
-  background-color: var(--color-accent);
+  border-radius: 10px;
+  background-color: #08090a;
+  border: 1px solid var(--color-border-subtle);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,8 +175,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .brand-symbol-img {
-  width: 18px;
-  height: 18px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
 }
 
@@ -516,9 +517,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .footer-circular-logo {
-  width: 88px;
-  height: 88px;
-  border-radius: var(--radius-full);
+  width: min(280px, 100%);
+  height: auto;
+  aspect-ratio: 10 / 3;
+  border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
   background-color: var(--obsidian-900);
   object-fit: contain;

@@ -638,9 +638,10 @@
 }
 
 .about-circular-logo {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
+  width: min(360px, 100%);
+  height: auto;
+  aspect-ratio: 10 / 3;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-hover);
   background-color: #000;
   object-fit: contain;
