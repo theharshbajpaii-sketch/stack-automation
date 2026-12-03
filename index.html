@@ -16,6 +16,15 @@
   <meta property="og:url" content="https://stackandautomate.netlify.app/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0a0a0c" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('stack-theme');
+        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (saved === 'light' || (!saved && prefersLight)) document.documentElement.dataset.theme = 'light';
+      } catch (_) {}
+    })();
+  </script>
   <link rel="canonical" href="https://stackandautomate.netlify.app/" />
 
   <script type="application/ld+json">
@@ -95,6 +104,10 @@
       <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
     </ul>
     <div class="mobile-nav-footer">
+      <button type="button" class="theme-toggle-btn mobile-theme-toggle" id="mobile-theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+        <span aria-hidden="true">☼</span>
+        <span class="theme-toggle-label">Switch to light theme</span>
+      </button>
       <a href="#contact" class="btn btn-primary btn-full btn-lg">Start a Project</a>
       <p class="form-hint" style="text-align: center;">Follow on Instagram: <a href="https://www.instagram.com/stackandautomation/" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); text-decoration: underline;">@stackandautomation</a></p>
     </div>

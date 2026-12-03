@@ -144,6 +144,8 @@
   --shadow-elevated: var(--shadow-lg);
   --transition-fast: var(--dur-fast) var(--ease-in-out);
   --radius-pill: var(--radius-full);
+  --header-bg: rgba(16, 16, 19, 0.75);
+  --header-bg-scrolled: rgba(16, 16, 19, 0.92);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -161,7 +163,8 @@
   }
 }
 
-/* Light theme override (when body has .theme-light) */
+/* Light theme override, shared by early no-flash state and JS state */
+:root[data-theme="light"],
 body.theme-light {
   --color-bg: var(--paper-50);
   --color-bg-elevated: var(--paper-100);
@@ -175,4 +178,6 @@ body.theme-light {
   --color-border: var(--paper-300);
   --color-border-subtle: var(--paper-200);
   --color-text-on-paper: var(--obsidian-900);
+  --header-bg: rgba(250, 249, 247, 0.82);
+  --header-bg-scrolled: rgba(250, 249, 247, 0.96);
 }

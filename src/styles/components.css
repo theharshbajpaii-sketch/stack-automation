@@ -865,6 +865,12 @@
   .preview-browser-bar span:last-child { flex-shrink: 0; }
 }
 
+@media (max-width: 340px) {
+  .hero-headline {
+    font-size: clamp(2.1rem, 11vw, 2.35rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .motion-ready .section-header,
   .motion-ready .service-card,

@@ -53,25 +53,31 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initThemeToggle() {
-  const toggle = document.getElementById('theme-toggle');
-  if (!toggle) return;
+  const toggles = [...document.querySelectorAll('#theme-toggle, #mobile-theme-toggle')];
+  if (!toggles.length) return;
 
   const savedTheme = localStorage.getItem('stack-theme');
+  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
   const applyTheme = (isLight) => {
+    document.documentElement.dataset.theme = isLight ? 'light' : 'dark';
     document.body.classList.toggle('theme-light', isLight);
-    toggle.setAttribute('aria-pressed', String(isLight));
-    toggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
-    const icon = toggle.querySelector('span');
-    if (icon) icon.textContent = isLight ? '☾' : '☼';
+    toggles.forEach((toggle) => {
+      toggle.setAttribute('aria-pressed', String(isLight));
+      toggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+      const icon = toggle.querySelector('span');
+      if (icon) icon.textContent = isLight ? '☾' : '☼';
+      const label = toggle.querySelector('.theme-toggle-label');
+      if (label) label.textContent = isLight ? 'Switch to dark theme' : 'Switch to light theme';
+    });
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#faf9f7' : '#0a0a0c');
   };
 
-  applyTheme(savedTheme === 'light');
-  toggle.addEventListener('click', () => {
+  applyTheme(savedTheme ? savedTheme === 'light' : (document.documentElement.dataset.theme === 'light' || prefersLight));
+  toggles.forEach((toggle) => toggle.addEventListener('click', () => {
     const isLight = !document.body.classList.contains('theme-light');
     applyTheme(isLight);
     localStorage.setItem('stack-theme', isLight ? 'light' : 'dark');
-  });
+  }));
 }
 
 function initMotionSystem() {

@@ -17,8 +17,12 @@ export function initNavigation() {
 
   // Mobile drawer toggle
   if (navToggle && mobileMenu) {
+    let previouslyFocused = null;
+    const getMenuFocusable = () => [...mobileMenu.querySelectorAll('a[href], button:not([disabled])')];
+
     const toggleMenu = (open) => {
       const isOpen = open !== undefined ? open : navToggle.getAttribute('aria-expanded') !== 'true';
+      if (isOpen && !previouslyFocused) previouslyFocused = document.activeElement;
       navToggle.setAttribute('aria-expanded', String(isOpen));
       navToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
       mobileMenu.classList.toggle('is-open', isOpen);
@@ -27,6 +31,10 @@ export function initNavigation() {
       document.body.classList.toggle('nav-is-open', isOpen);
       if (isOpen) {
         mobileMenu.querySelector('.mobile-nav-link')?.focus();
+      } else {
+        const focusTarget = previouslyFocused || navToggle;
+        previouslyFocused = null;
+        focusTarget?.focus?.();
       }
     };
 
@@ -44,7 +52,27 @@ export function initNavigation() {
       if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
         toggleMenu(false);
         navToggle.focus();
+        return;
       }
+
+      if (e.key === 'Tab' && mobileMenu.classList.contains('is-open')) {
+        const focusable = getMenuFocusable();
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!mobileMenu.classList.contains('is-open')) return;
+      if (!mobileMenu.contains(e.target) && !navToggle.contains(e.target)) toggleMenu(false);
     });
 
     // Close menu on resize to desktop
