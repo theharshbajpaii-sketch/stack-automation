@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize interactive project enquiry brief form
   initFormHandler();
+  initWelcomeModal();
   initMotionSystem();
 
   // Update footer copyright year dynamically
@@ -78,6 +79,43 @@ function initThemeToggle() {
     applyTheme(isLight);
     localStorage.setItem('stack-theme', isLight ? 'light' : 'dark');
   }));
+}
+
+function initWelcomeModal() {
+  const modal = document.getElementById('project-welcome-modal');
+  if (!modal) return;
+  const close = () => {
+    if (modal.open) modal.close();
+    document.body.classList.remove('modal-open');
+    localStorage.setItem('stack-welcome-dismissed-until', String(Date.now() + 24 * 60 * 60 * 1000));
+  };
+  const open = () => {
+    if (!modal.open) {
+      modal.showModal();
+      document.body.classList.add('modal-open');
+    }
+  };
+  document.getElementById('welcome-modal-close')?.addEventListener('click', close);
+  document.getElementById('welcome-start-project')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    close();
+    document.dispatchEvent(new CustomEvent('open-project-enquiry'));
+  });
+  document.getElementById('welcome-explore-services')?.addEventListener('click', close);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) close();
+  });
+  modal.addEventListener('close', () => {
+    document.body.classList.remove('modal-open');
+    localStorage.setItem('stack-welcome-dismissed-until', String(Date.now() + 24 * 60 * 60 * 1000));
+  });
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal.open) close();
+  });
+  window.setTimeout(() => {
+    const until = Number(localStorage.getItem('stack-welcome-dismissed-until') || 0);
+    if (until <= Date.now()) open();
+  }, 900);
 }
 
 function initMotionSystem() {

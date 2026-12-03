@@ -12,7 +12,8 @@ export function buildWhatsAppMessage(formData) {
   parts.push(''); // Blank line
 
   // Core Project Brief (Required fields)
-  parts.push('📋 *PROJECT BRIEF: STACK & AUTOMATION*');
+  parts.push('📋 *NEW PROJECT ENQUIRY*');
+  parts.push('*STACK & AUTOMATION*');
   parts.push(`• *Service:* ${formData.service || 'Not specified'}`);
   parts.push(`• *Project Summary:* ${formData.summary || 'N/A'}`);
   parts.push('');
@@ -32,6 +33,9 @@ export function buildWhatsAppMessage(formData) {
   if (formData.email && formData.email.trim()) {
     metaParts.push(`• *Email:* ${formData.email.trim()}`);
   }
+  if (formData.whatsapp && formData.whatsapp.trim()) {
+    metaParts.push(`• *WhatsApp:* ${formData.whatsapp.trim()}`);
+  }
   if (formData.country && formData.country.trim()) {
     metaParts.push(`• *Country / Location:* ${formData.country.trim()}`);
   }
@@ -44,6 +48,19 @@ export function buildWhatsAppMessage(formData) {
   if (formData.referenceUrl && formData.referenceUrl.trim()) {
     metaParts.push(`• *Reference / Website:* ${formData.referenceUrl.trim()}`);
   }
+  const attribution = formData.attribution || {};
+  const attributionParts = [
+    ['Source', attribution.utm_source],
+    ['Campaign', attribution.utm_campaign],
+    ['Medium', attribution.utm_medium],
+    ['Content', attribution.utm_content],
+    ['Term', attribution.utm_term],
+    ['Google Click ID', attribution.gclid],
+    ['Meta Click ID', attribution.fbclid]
+  ].filter(([, value]) => value && value.trim());
+  if (attributionParts.length) {
+    metaParts.push(...attributionParts.map(([label, value]) => `• *Campaign ${label}:* ${value.trim()}`));
+  }
 
   if (metaParts.length > 0) {
     parts.push('*Contact & Project Context:*');
@@ -51,7 +68,7 @@ export function buildWhatsAppMessage(formData) {
     parts.push('');
   }
 
-  parts.push('— Sent via stackandautomate.netlify.app inquiry form');
+  parts.push('— Sent via stack-automation.theharshbajpaii.workers.dev enquiry form');
 
   const rawMessage = parts.join('\n');
   const encodedMessage = encodeURIComponent(rawMessage);
@@ -71,6 +88,20 @@ export function buildWhatsAppMessage(formData) {
     encodedMessage,
     url
   };
+}
+
+export function getCampaignAttribution() {
+  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'];
+  const stored = sessionStorage.getItem('stack-campaign-attribution');
+  let attribution = {};
+  try { attribution = stored ? JSON.parse(stored) : {}; } catch { attribution = {}; }
+  const params = new URLSearchParams(window.location.search);
+  keys.forEach((key) => {
+    const value = params.get(key);
+    if (value) attribution[key] = value.slice(0, 160);
+  });
+  sessionStorage.setItem('stack-campaign-attribution', JSON.stringify(attribution));
+  return attribution;
 }
 
 /**

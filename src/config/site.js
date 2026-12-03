@@ -27,7 +27,7 @@ export const SITE_CONFIG = {
   // WhatsApp Configuration (DO NOT INVENT: user must specify their real number)
   whatsapp: {
     // Leave empty by default until configured by the business owner
-    phoneNumber: '919277409566',
+    phoneNumber: '919170391925',
     defaultGreeting: 'Hello Stack & Automation team, I would like to discuss a project.'
   },
 

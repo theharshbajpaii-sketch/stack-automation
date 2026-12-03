@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from '../config/site.js';
-import { buildWhatsAppMessage, copyToClipboard } from './whatsapp.js';
+import { buildWhatsAppMessage, copyToClipboard, getCampaignAttribution } from './whatsapp.js';
 
 export function initFormHandler() {
   const form = document.getElementById('project-brief-form');
@@ -7,6 +7,7 @@ export function initFormHandler() {
   const summaryInput = document.getElementById('field-summary');
   const requirementsInput = document.getElementById('field-requirements');
   const emailInput = document.getElementById('field-email');
+  const whatsappInput = document.getElementById('field-whatsapp');
   const urlInput = document.getElementById('field-url');
 
   // Review Dialog Elements
@@ -18,8 +19,46 @@ export function initFormHandler() {
   const reviewStatusNote = document.getElementById('review-status-note');
   const configAlertBox = document.getElementById('config-alert-box');
   const copyFeedback = document.getElementById('copy-feedback');
+  const enquiryModal = document.getElementById('enquiry-modal');
+  const enquiryHost = document.getElementById('enquiry-modal-host');
+  const enquiryClose = document.getElementById('enquiry-modal-close');
+  const formCard = form?.closest('.form-wrapper-card');
+  const formHome = formCard?.parentElement;
 
   if (!form) return;
+
+  const serviceMap = {
+    'website-development': 'premium-business-website',
+    'ai-chatbots-agents': 'ai-chatbot',
+    'business-automation': 'complete-business-automation',
+    'meta-ads-marketing': 'custom-project',
+    'custom-software': 'custom-project',
+    'api-integrations': 'complete-business-automation',
+    'custom-requirement': 'custom-project'
+  };
+  const openEnquiry = (serviceId) => {
+    const mapped = serviceMap[serviceId] || serviceId;
+    if (mapped && serviceSelect && [...serviceSelect.options].some((option) => option.value === mapped)) serviceSelect.value = mapped;
+    if (enquiryModal && enquiryHost && formCard) {
+      enquiryHost.appendChild(formCard);
+      enquiryModal.showModal();
+      document.body.classList.add('modal-open');
+      form.querySelector('input, select, textarea')?.focus();
+    }
+  };
+  const closeEnquiry = () => {
+    if (enquiryModal?.open) enquiryModal.close();
+    if (formHome && formCard) formHome.appendChild(formCard);
+    document.body.classList.remove('modal-open');
+  };
+  document.addEventListener('open-project-enquiry', () => openEnquiry());
+  enquiryClose?.addEventListener('click', closeEnquiry);
+  enquiryModal?.addEventListener('close', closeEnquiry);
+  enquiryModal?.addEventListener('click', (event) => { if (event.target === enquiryModal) closeEnquiry(); });
+  document.querySelectorAll('a[href="#contact"]').forEach((link) => link.addEventListener('click', (event) => {
+    event.preventDefault();
+    openEnquiry(link.dataset.selectService);
+  }));
 
   // Track latest prepared message payload
   let currentMessageData = null;
@@ -46,7 +85,7 @@ export function initFormHandler() {
   }
 
   // Clear single field error on input
-  [serviceSelect, summaryInput, requirementsInput, emailInput, urlInput].forEach(input => {
+  [serviceSelect, summaryInput, requirementsInput, emailInput, whatsappInput, urlInput].forEach(input => {
     if (!input) return;
     input.addEventListener('input', () => {
       input.removeAttribute('aria-invalid');
@@ -61,6 +100,7 @@ export function initFormHandler() {
   // Handle Form Submission -> Opens Review Step
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (reviewModal?.open) return;
 
     // 1. Validate required fields
     const isServiceValid = validateField(
@@ -137,10 +177,12 @@ export function initFormHandler() {
       name: document.getElementById('field-name')?.value.trim() || '',
       business: document.getElementById('field-business')?.value.trim() || '',
       email: emailInput?.value.trim() || '',
+      whatsapp: whatsappInput?.value.trim() || '',
       country: document.getElementById('field-country')?.value.trim() || '',
       budget: budgetText,
       timeline: timelineText,
-      referenceUrl: urlInput?.value.trim() || ''
+      referenceUrl: urlInput?.value.trim() || '',
+      attribution: getCampaignAttribution()
     };
 
     // Generate formatted WhatsApp message
@@ -161,6 +203,7 @@ export function initFormHandler() {
         ${formData.name ? `<div class="review-item"><span class="review-label">Name:</span> <span class="review-value">${escapeHtml(formData.name)}</span></div>` : ''}
         ${formData.business ? `<div class="review-item"><span class="review-label">Business / Brand:</span> <span class="review-value">${escapeHtml(formData.business)}</span></div>` : ''}
         ${formData.email ? `<div class="review-item"><span class="review-label">Email:</span> <span class="review-value">${escapeHtml(formData.email)}</span></div>` : ''}
+        ${formData.whatsapp ? `<div class="review-item"><span class="review-label">WhatsApp:</span> <span class="review-value">${escapeHtml(formData.whatsapp)}</span></div>` : ''}
         ${formData.country ? `<div class="review-item"><span class="review-label">Country:</span> <span class="review-value">${escapeHtml(formData.country)}</span></div>` : ''}
         ${formData.budget ? `<div class="review-item"><span class="review-label">Budget:</span> <span class="review-value">${escapeHtml(formData.budget)}</span></div>` : ''}
         ${formData.timeline ? `<div class="review-item"><span class="review-label">Timeline:</span> <span class="review-value">${escapeHtml(formData.timeline)}</span></div>` : ''}
@@ -263,7 +306,7 @@ export function initFormHandler() {
   // Service Card Preselection Handler
   document.querySelectorAll('[data-select-service]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
-      const targetServiceId = btn.getAttribute('data-select-service');
+      const targetServiceId = serviceMap[btn.getAttribute('data-select-service')] || btn.getAttribute('data-select-service');
       if (serviceSelect && targetServiceId) {
         // Find matching option
         for (let i = 0; i < serviceSelect.options.length; i++) {

@@ -179,6 +179,27 @@
   gap: var(--space-xs);
 }
 
+.welcome-modal {
+  border: 1px solid var(--border-card);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-radius: var(--radius-lg);
+  width: min(560px, calc(100% - 2rem));
+  padding: 0;
+  box-shadow: var(--shadow-elevated);
+}
+.welcome-modal::backdrop { background: rgba(0, 0, 0, .78); backdrop-filter: blur(8px); }
+.welcome-modal-inner { position: relative; padding: clamp(1.5rem, 5vw, 3rem); }
+.welcome-modal-inner h2 { margin: var(--space-sm) 0 var(--space-xs); font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.05; }
+.welcome-modal-inner p { color: var(--text-secondary); line-height: 1.6; max-width: 38rem; }
+.welcome-modal-close { position: absolute; top: 1rem; right: 1rem; }
+.welcome-modal-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+.floating-whatsapp { position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 30; display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1rem; border-radius: 999px; background: #173d34; color: #ecfff8; border: 1px solid #2e8068; box-shadow: 0 10px 30px rgba(0,0,0,.25); font-weight: 700; }
+.floating-whatsapp:hover { transform: translateY(-2px); }
+body.modal-open { overflow: hidden; }
+@media (max-width: 560px) { .welcome-modal-actions, .welcome-modal-actions .btn { width: 100%; } .floating-whatsapp span { display: none; } .floating-whatsapp { padding: .9rem; } }
+@media (prefers-reduced-motion: reduce) { .floating-whatsapp { transition: none; } }
+
 /* Native Modal Dialog for Review Step */
 .modal-dialog {
   border: 1px solid var(--border-card);
@@ -191,6 +212,9 @@
   margin: auto;
   box-shadow: var(--shadow-elevated);
 }
+.enquiry-modal { max-width: 760px; }
+.enquiry-modal-body { padding: var(--space-lg); overflow-y: auto; max-height: 80vh; }
+.enquiry-modal-body .form-wrapper-card { padding: 0; border: 0; box-shadow: none; background: transparent; }
 
 .modal-dialog::backdrop {
   background-color: rgba(0, 0, 0, 0.75);
