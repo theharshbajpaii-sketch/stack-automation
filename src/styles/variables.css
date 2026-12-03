@@ -146,6 +146,13 @@
   --radius-pill: var(--radius-full);
   --header-bg: rgba(16, 16, 19, 0.75);
   --header-bg-scrolled: rgba(16, 16, 19, 0.92);
+  --form-placeholder: #8f8f98;
+  --form-focus-bg: #17171e;
+  --form-focus-ring: rgba(255, 255, 255, 0.08);
+  --modal-backdrop: rgba(0, 0, 0, 0.78);
+  --whatsapp-bg: #173d34;
+  --whatsapp-text: #ecfff8;
+  --whatsapp-border: #2e8068;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -180,4 +187,11 @@ body.theme-light {
   --color-text-on-paper: var(--obsidian-900);
   --header-bg: rgba(250, 249, 247, 0.82);
   --header-bg-scrolled: rgba(250, 249, 247, 0.96);
+  --form-placeholder: #6b6b74;
+  --form-focus-bg: #ffffff;
+  --form-focus-ring: rgba(40, 40, 45, 0.16);
+  --modal-backdrop: rgba(26, 26, 30, 0.48);
+  --whatsapp-bg: #dff5ec;
+  --whatsapp-text: #174b3b;
+  --whatsapp-border: #75b99f;
 }
