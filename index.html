@@ -895,14 +895,14 @@
 <div id="stack-ai-root"></div>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-#stack-ai-root{--sa-lime:#b6f09c;--sa-accent:#8ee63a;--sa-glass:rgba(18,18,20,.82);--sa-border:rgba(255,255,255,.12);font-family:'Manrope',system-ui,sans-serif;position:fixed;right:20px;bottom:20px;z-index:99999;color:#fff}
+#stack-ai-root{--sa-lime:#b6f09c;--sa-accent:#8ee63a;--sa-glass:rgba(18,18,20,.82);--sa-border:rgba(255,255,255,.12);font-family:'Manrope',system-ui,sans-serif;position:fixed;right:20px;bottom:88px;z-index:99999;color:#fff}
 #stack-ai-root *{box-sizing:border-box}
 .sa-fab{position:relative;width:68px;height:68px;border-radius:50%;border:2px solid rgba(142,230,58,.65);padding:0;background:radial-gradient(120% 120% at 30% 20%,#2a2a2e,#0a0a0b 70%);box-shadow:0 14px 44px rgba(0,0,0,.65),0 0 0 3px rgba(142,230,58,.12),0 0 30px rgba(142,230,58,.35);cursor:pointer;display:grid;place-items:center;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
 .sa-fab:hover{transform:scale(1.07)}
 .sa-fab img{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block}
 .sa-fab .sa-dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--sa-accent);border:2px solid #0a0a0b;animation:saPulse 2s infinite}
 @keyframes saPulse{0%,100%{box-shadow:0 0 0 0 rgba(142,230,58,.5)}50%{box-shadow:0 0 0 7px rgba(142,230,58,0)}}
-.sa-panel{position:absolute;right:0;bottom:78px;width:min(384px,calc(100vw - 32px));height:min(600px,calc(100dvh - 120px));display:flex;flex-direction:column;background:var(--sa-glass);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--sa-border);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08);opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;transition:all .32s cubic-bezier(.22,1,.36,1)}
+.sa-panel{position:absolute;right:0;bottom:78px;width:min(384px,calc(100vw - 32px));height:min(600px,calc(100dvh - 190px));display:flex;flex-direction:column;background:var(--sa-glass);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--sa-border);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08);opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;transition:all .32s cubic-bezier(.22,1,.36,1)}
 .sa-panel.sa-open{opacity:1;transform:none;pointer-events:auto}
 .sa-head{display:flex;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(135deg,rgba(142,230,58,.14),rgba(255,255,255,.03) 55%);border-bottom:1px solid var(--sa-border)}
 .sa-head img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--sa-accent);box-shadow:0 0 0 3px rgba(142,230,58,.15),0 0 20px rgba(142,230,58,.45);background:#111;flex:none}
@@ -941,7 +941,7 @@
 .sa-send{width:44px;height:44px;flex:none;border:none;border-radius:50%;background:linear-gradient(135deg,#9be84a,#6fc81f);color:#0c1405;font-size:17px;cursor:pointer;font-weight:800}
 .sa-foot{text-align:center;font-size:10.5px;color:#777;padding:0 0 10px;background:rgba(0,0,0,.35)}
 .sa-foot b{color:#aaa}
-@media(max-width:480px){#stack-ai-root{right:14px;bottom:14px}.sa-panel{height:min(560px,calc(100dvh - 104px))}}
+@media(max-width:480px){#stack-ai-root{right:14px;bottom:82px}.sa-panel{height:min(560px,calc(100dvh - 172px))}}
 </style>
 <script>
 (function(){

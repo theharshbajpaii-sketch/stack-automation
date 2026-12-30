@@ -1,0 +1,13 @@
+{
+  // Stack & Automation — Worker + static assets.
+  // Build: npm run build (Vite -> dist/). Deploy: npx wrangler deploy.
+  // GEMINI_API_KEY dashboard me runtime secret set karo, yahan kabhi mat likho.
+  "name": "stack-automation",
+  "main": "worker.js",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}
