@@ -8,7 +8,7 @@
 //
 // Env vars (Netlify / Cloudflare dashboard me set karo, code me NAHI):
 //   GEMINI_API_KEY        (required) Google AI Studio se free key
-//   GEMINI_MODEL          (optional) default: gemini-2.0-flash
+//   GEMINI_MODEL          (optional) default: gemini-3.5-flash-lite
 //   ENABLE_SEARCH_GROUNDING (optional) "false" karne par research band
 //   QUERY_LOG_WEBHOOK     (optional) Google Apps Script / Sheet webhook URL
 //   ALLOWED_ORIGIN        (optional) default "*" — production me
@@ -102,7 +102,7 @@ async function logQuery(env, entry, waitUntil) {
 }
 
 async function callGemini(env, messages, useGrounding) {
-  const model = env.GEMINI_MODEL || "gemini-2.0-flash";
+  const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const url =
     "https://generativelanguage.googleapis.com/v1beta/models/" +
     encodeURIComponent(model) +
@@ -233,7 +233,11 @@ export async function handleStackAI(request, env, waitUntil) {
       ts: new Date().toISOString(), query: lastUser.content,
       confident: false, grounded: false, source: "gemini-error",
     }, waitUntil);
-    return json(env, 502, { error: "AI service unavailable", fallback: true, reply: FALLBACK_REPLY });
+    const diag = "gemini_" + (e && e.status ? e.status : "network") +
+      (e && e.data && e.data.error && e.data.error.status
+        ? "_" + String(e.data.error.status).replace(/[^A-Z_]/g, "").slice(0, 40)
+        : "");
+    return json(env, 502, { error: diag, fallback: true, reply: FALLBACK_REPLY });
   }
 }
 
